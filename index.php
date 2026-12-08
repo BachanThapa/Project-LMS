@@ -1,3 +1,60 @@
+<?php 
+require_once'functions.php';
+
+$featuredCourses = [
+  [ "title" => "Web Development Basics",
+    "description" => "Learn HTML and CSS to build responsive websites from scratch.",
+    "image" => "images/webDevelopment.jpg",
+    "alt" => "Browser window showing HTML tags and a colourful webpage layout",
+    "category" => [
+      "Level" => "Beginner",
+      "Length" => "6 weeks" ]
+    ],
+    
+    [
+      "title" => "Intro to Data Science",
+      "description" => "Understand data, charts and the basics of Python for analysis.",
+      "image" => "images/dataScience.jpg",
+      "alt" => "Bar chart and line graph representing data analysis",
+      "category" => [
+         "Level" => "Intermediate",
+         "Length" => "8 weeks" ]  
+  ],
+
+  [
+      "title" => "Computer Networks",
+      "description" => "Explore how devices communicate, from IP addresses to the internet.",
+      "image" => "images/networking.jpg",
+      "alt" => "Network diagram with computers connected through a central router",
+      "category" => [
+         "Level" => "Beginner",
+         "Length" => "5 weeks" ]  
+  ],  
+
+  [
+      "title" => "Database Fundamentals",
+      "description" => "Design tables, write SQL queries and learn how data is stored.",
+      "image" => "images/database.png",
+      "alt" => "Stacked database cylinders connected by arrows",
+      "category" => [
+         "Level" => "Intermediate",
+         "Length" => "7 weeks" ]  
+  ] 
+
+  
+];
+
+
+
+ $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+
+ $courseSummaries = getCourseSummaries($featuredCourses);
+
+ $totalWeeks = getTotalWeeks($featuredCourses);
+
+ $duration = formatDuration($totalWeeks); 
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +65,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+  
 <header class="site-header">
   <a href="#home" class="brand">
     <img src="images/mylogo.png" alt="MyVirtualTeacher logo" class="brand-logo">
@@ -47,64 +104,59 @@
         <img src="images/mainImg.jpeg" alt="Illustration of a student studying with a laptop, books and a lamp" class="main-img">
       </section>
 
-      <section id="courses">
-        <h2>Featured Courses</h2>
-        <p>Beginner-friendly courses designed for first and second year students.</p>
+        <section id="courses">
+          <h2>Featured Courses</h2>
+          <p>Beginner-friendly courses designed for first and second year students.</p>
+          <div class="card-group">
+            <?php foreach ($featuredCourses as $course): ?>
+            <article class="card">
+             <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <div class="card-body">
+                <h3><?= $course["title"] ?></h3>
+                <p><?= $course["description"]?></p>
+                <ul class="meta">
+                  <li><?= $course["category"]["Length"] ?></li>
+                  <li><?= $course["category"]["Level"] ?></li>
+                </ul>
+                <a href="#materials">View materials &rarr;</a>
+              </div>
+            </article>
+            <?php endforeach; ?>
+          </div>
+        </section>
 
-        <div class="card-group">
-          <article class="card">
-            <img src="images/webDevelopment.jpg" alt="Browser window showing HTML tags and a colourful webpage layout">
-            <div class="card-body">
-              <h3>Web Development Basics</h3>
-              <p>Learn HTML and CSS to build responsive websites from scratch.</p>
-              <ul class="meta">
-                <li>6 modules</li>
-                <li>Beginner</li>
-              </ul>
-              <a href="#materials">View materials &rarr;</a>
-            </div>
-          </article>
+        <section id="beginner">
+          <h2>Beginner Courses</h2>
+          <p>Start here if you are new to the subject.</p>
+          <div class="card-group">
+           <?php foreach ($beginnerCourses as $course): ?>
+            <article class="card">
+             <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <div class="card-body">
+                <h3><?= $course["title"] ?></h3>
+                <p><?= $course["description"]?></p>
+                <ul class="meta">
+                  <li><?= $course["category"]["Length"] ?></li>
+                  <li><?= $course["category"]["Level"] ?></li>
+                </ul>
+                <a href="#materials">View materials &rarr;</a>
+              </div>
+            </article>
+            <?php endforeach; ?>
+          </div>
+        </section>
 
-          <article class="card">
-            <img src="images/dataScience.jpg" alt="Bar chart and line graph representing data analysis">
-            <div class="card-body">
-              <h3>Intro to Data Science</h3>
-              <p>Understand data, charts and the basics of Python for analysis.</p>
-              <ul class="meta">
-                <li>8 modules</li>
-                <li>Intermediate</li>
-              </ul>
-              <a href="#materials">View materials &rarr;</a>
-            </div>
-          </article>
+        <section>
+          <h2>Course Summaries</h2>
+          <ul>
+          <?php foreach ($courseSummaries as $summary): ?>
+            <li><?= $summary ?></li>
+          <?php endforeach; ?>
+        </ul>
+        <p>Total study time:<?= $duration ?></p>
+        </section>
 
-          <article class="card">
-            <img src="images/networking.jpg" alt="Network diagram with computers connected through a central router">
-            <div class="card-body">
-              <h3>Computer Networks</h3>
-              <p>Explore how devices communicate, from IP addresses to the internet.</p>
-              <ul class="meta">
-                <li>5 modules</li>
-                <li>Beginner</li>
-              </ul>
-              <a href="#materials">View materials &rarr;</a>
-            </div>
-          </article>
 
-          <article class="card">
-            <img src="images/database.png" alt="Stacked database cylinders connected by arrows">
-            <div class="card-body">
-              <h3>Database Fundamentals</h3>
-              <p>Design tables, write SQL queries and learn how data is stored.</p>
-              <ul class="meta">
-                <li>7 modules</li>
-                <li>Intermediate</li>
-              </ul>
-              <a href="#materials">View materials &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </section>
 
       <section id="materials">
         <h2>Study Materials</h2>
@@ -256,3 +308,5 @@
 
 </body>
 </html>
+
+
